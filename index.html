@@ -461,7 +461,7 @@ dialog{background:var(--surface)}
     </div>
     <div class="d-sec">
       <p class="d-label">정보</p>
-      <p class="d-info">목록 기준일 2026.11.27 · 깃허브 <a href="https://github.com/seoyulwoo1206" target="_blank" rel="noopener">seoyulwoo1206</a></p>
+      <p class="d-info">목록 기준일 2026.12.17 · 깃허브 <a href="https://github.com/seoyulwoo1206" target="_blank" rel="noopener">seoyulwoo1206</a></p>
       <p class="d-info"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 닫기</p>
     </div>
   </div>
@@ -500,7 +500,7 @@ dialog{background:var(--surface)}
   </section>
 </main>
 
-<footer>‘공개’ 표시가 붙은 건 깃허브·Vercel에 올라가 있어서 누구나 열 수 있어요. 나머지는 claude.ai에 있어서 서율 계정으로 로그인해야 열려요. · <a href="https://github.com/seoyulwoo1206" target="_blank" rel="noopener">github.com/seoyulwoo1206</a></footer>
+<footer>‘공개’ 표시가 붙은 건 누구나 열 수 있어요. 나머지는 claude.ai에 있어서 서율 계정으로 로그인해야 열려요. · <a href="https://github.com/seoyulwoo1206" target="_blank" rel="noopener">github.com/seoyulwoo1206</a></footer>
 
 <dialog id="detail" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -525,27 +525,39 @@ dialog{background:var(--surface)}
 
   var ITEMS = [
     // 게임
+    {id:"hoop", g:"game", sym:"농구", name:"후프 듀얼", kind:"웹게임", d:"2026-12-17", pub:true, feat:true,
+     desc:"1대1 농구 게임. 커리어(도장깨기 지도·랭크 리그·상점), 빠른 경기, 친구와 온라인 대전, 2인 한 키보드, 시범 영상이 나오는 기술 배우기 레슨 9개.",
+     links:[["열기", PAGES+"hoop-duel/"],["코드", GH+"hoop-duel"]]},
+    {id:"firefly", g:"game", sym:"반딧", name:"반딧불 시", kind:"3D 웹게임", d:"2026-12-10", pub:true,
+     desc:"섬 도시에서 일하고 운동하고 공부하며 자라는 3D 생활 RPG. 주민 24명, 던전, 새 섬 3곳, 숨은 보물 30개. Claude가 주민 대사와 부탁을 만들어 줘요. 지금은 시험 기간이라 잠시 운영 중단 중.",
+     links:[["열기", PAGES+"firefly-village/"],["코드", GH+"firefly-village"]]},
+    {id:"night-stories", g:"game", sym:"밤", name:"밤의 이야기들", kind:"인터랙티브 이야기", d:"2026-12-09",
+     desc:"비 내리는 밤 고양이 이야기를 직접 고르며 보는 짧은 영상형 이야기 4편과, 그림책처럼 넘기며 결말을 모으는 「비 오는 밤, 호두」.",
+     links:[["밤의 이야기들", A+"YW7dxT5fUDHvvsNW3vCgAU"],["비 오는 밤, 호두", A+"NmnTHqfKiGshfotzxsQEU4"]]},
     {id:"gostop", g:"game", sym:"광", name:"고스톱 한판", kind:"웹게임", d:"", pub:true, feat:true,
      desc:"친구들과 토큰 걸고 붙는 실시간 맞고·3인 고스톱. AI랑 바로 한 판, 방 만들어 초대 코드로 친구 부르기, 랭킹, 1분 가이드.",
      links:[["열기", "https://gostop-hanpan.vercel.app/"]]},
-    {id:"detective", g:"game", sym:"탐정", name:"탐정 사무소", kind:"웹게임", d:"2026-11-20", pub:true, feat:true,
-     desc:"친구들과, 혹은 혼자 AI와 하는 추리 게임 모음. 용의자 접기, 이마 게임, 알리바이 깨기, AI 심문, 일일 사건, 방탈출.",
+    {id:"detective", g:"game", sym:"탐정", name:"탐정 사무소", kind:"웹게임", d:"2026-12-01", pub:true, feat:true,
+     desc:"친구들과, 혹은 혼자 AI와 하는 추리 게임 모음. 명탐정의 길, 용의자 접기, 이마 게임, 알리바이 깨기, AI 심문, 일일 사건, 방탈출 등 8가지 모드와 손으로 쓴 사건 25개. 계정으로 기록 이어 하기.",
      links:[["열기", PAGES+"detective-office/"],["코드", GH+"detective-office"]]},
-    {id:"kickoff", g:"game", sym:"킥", name:"킥오프 일레븐", kind:"웹게임", d:"2026-11-23", pub:true, feat:true,
+    {id:"kickoff", g:"game", sym:"킥", name:"킥오프 일레븐", kind:"웹게임", d:"2026-12-16", pub:true, feat:true,
      desc:"24개 국가대표 팀으로 하는 11대11 풀경기 축구 게임. TV 중계 시점, 전술·교체, 오프사이드·카드, 온라인 1대1. 폰은 홈 화면에 추가하면 앱처럼 실행.",
      links:[["열기", PAGES+"kickoff-eleven/"],["코드", GH+"kickoff-eleven"],["첫 버전(claude.ai)", A+"QMyJGfrGjV8fHSCxFAar3U"]]},
 
     // 앱
-    {id:"ai-biseo", g:"apps", sym:"비서", name:"AI 비서", kind:"앱", d:"2026-11-21", pub:true, feat:true,
-     desc:"화면 구석에 떠 있는 3D 캐릭터 비서. 체크메이트 일정 알림, 집중 타이머, 날씨, 물어보기. 안드로이드는 APK로 설치, PC는 코드를 받아 npm start, 아이폰·태블릿은 웹으로.",
+    {id:"ai-biseo", g:"apps", sym:"비서", name:"AI 비서", kind:"앱", d:"2026-12-16", pub:true, feat:true,
+     desc:"화면 구석에 떠 있는 3D 캐릭터 비서(v0.4.1). 체크메이트 일정 알림, 집중 타이머, 날씨, 물어보기. 안드로이드는 APK, 아이폰·태블릿은 웹, 윈도우·맥은 코드를 받아 npm start.",
      links:[["웹에서 열기", "https://ai-biseo-mocha.vercel.app"],["안드로이드 APK", GH+"ai-biseo/releases/latest"],["PC 버전(코드)", GH+"ai-biseo"]]},
+    {id:"folderjump", g:"apps", sym:"폴더", name:"FolderJump", kind:"윈도우 앱", d:"2026-12-17", pub:true, feat:true,
+     desc:"겹겹이 들어간 폴더를 키보드로 빠르게 오가는 윈도우 파일 탐색기. 설치 파일로 깔면 새 버전이 나올 때 알아서 업데이트해요.",
+     links:[["설치 파일 받기", GH+"folderjump-releases/releases/latest"],["디자인 시안", A+"G2VMBbA5LGHFJEabhH4LqM"]]},
     {id:"checkmate", g:"apps", sym:"체크", name:"체크메이트", kind:"웹앱", d:"", pub:true, feat:true,
      desc:"오늘 할 일을 친구랑 같이 체크하는 할 일·일정 앱. 회원가입하고 바로 쓰고, AI 비서가 체크메이트 일정을 알려 줘요.",
      links:[["열기", "https://checkmate-friends.vercel.app/"]]},
-    {id:"sign-dict", g:"apps", sym:"수어", name:"수어 시뮬레이션 사전", kind:"웹앱", d:"2026-11-23", pub:true, feat:true,
+    {id:"sign-dict", g:"apps", sym:"수어", name:"수어 시뮬레이션 사전", kind:"웹앱", d:"2026-11-25", pub:true, feat:true,
      desc:"한국수어 단어 541개와 지문자 40개를 3D 아바타 동작으로 보여 주는 사전. 매일 학습, 복습, 문장을 수어로 풀어 보기, 구글 로그인으로 기록 이어가기.",
      links:[["열기", PAGES+"sign-dictionary/"],["코드", GH+"sign-dictionary"]]},
-    {id:"alarm", g:"apps", sym:"알람", name:"스마트 알람", kind:"안드로이드", d:"2026-11-25", pub:true, feat:true,
+    {id:"alarm", g:"apps", sym:"알람", name:"스마트 알람", kind:"안드로이드", d:"2026-12-01", pub:true, feat:true,
      desc:"수면 리듬을 보고 얕은 잠일 때 깨워 주는 알람. 기본 알람 소리를 폰 알람음·잔잔한 음악·내 음악 파일·Spotify 중에서 고를 수 있고, 덮어 설치해도 알람과 수면 기록이 남아요.",
      links:[["APK 받기", GH+"SmartAlarm-releases/releases/latest/download/SmartAlarm.apk"],["릴리스 노트", GH+"SmartAlarm-releases/releases/latest"]]},
     {id:"meal-app", g:"apps", sym:"급식", name:"급식 알리미", kind:"안드로이드", d:"2026-11-16", pub:true, feat:true,
@@ -553,31 +565,33 @@ dialog{background:var(--surface)}
      links:[["APK 받기", GH+"geupsik-alimi/releases/latest"],["코드", GH+"geupsik-alimi"]]},
 
     // 공부
-    {id:"hs-memo", g:"study", sym:"현암", name:"현사법 암기장", kind:"사이트", d:"2026-11-03",
+    {id:"voca", g:"study", sym:"보카", name:"VOCA 600 연습장", kind:"사이트", d:"2026-12-02", pub:true,
+     desc:"영단어 600개를 외우고 확인하는 연습장.", links:[["열기", A+"V7EAKTT8MUassvG6BS7HR3"]]},
+    {id:"hs-memo", g:"study", sym:"현암", name:"현사법 암기장", kind:"사이트", d:"2026-12-03",
      desc:"현대사회와 법 1~5단원 용어, 흐름도, 빈칸, 헷갈리는 짝, 숫자 암기 퀴즈.", links:[["열기", A+"MN6mjo4XNP9mpKEX4sudER"]]},
     {id:"hs-book", g:"study", sym:"현문", name:"현사법 단계별 문제집", kind:"사이트", d:"2026-10-22",
      desc:"1~4단원(계약·불법행위·가족관계·범죄) A·B·C·창의 단계별 100문제와 정답·해설.", links:[["열기", A+"4yeDHTcFfvDoqxfVvKYEJK"]]},
-    {id:"civil", g:"study", sym:"민법", name:"민법 일문일답", kind:"사이트", d:"2026-09-23",
+    {id:"civil", g:"study", sym:"민법", name:"민법 일문일답", kind:"사이트", pub:true, d:"2026-09-23",
      desc:"개인 생활과 법·국가 생활과 법 514문항을 54개 묶음으로 풀고 바로 채점. 이름·암호 프로필.", links:[["열기", A+"G4MpsfT6eg62BnVgqsiuMc"]]},
     {id:"crim-note", g:"study", sym:"형요", name:"형법·범죄 요약노트", kind:"사이트", d:"2026-10-01",
      desc:"형법과 범죄 단원 요약노트.", links:[["열기", A+"JUfmcxwSW394ent2qhZzo3"]]},
     {id:"crim-make", g:"study", sym:"형조", name:"형법 만들기 준비", kind:"사이트", d:"2026-10-08",
      desc:"형법 조문 만들기 수행평가 대비. 조문 뼈대, 죄형 법정주의 체크리스트, 형벌 선택, 예상 질문.", links:[["열기", A+"NBqpxKo3KDBbYGxxTqF8cT"]]},
-    {id:"chem-bank", g:"study", sym:"화실", name:"기화실Ⅱ 문제은행", kind:"사이트", d:"2026-10-04",
+    {id:"chem-bank", g:"study", sym:"화실", name:"기화실Ⅱ 문제은행", kind:"사이트", pub:true, d:"2026-10-04",
      desc:"기초화학및실험Ⅱ 11·12·13장 학교 프린트 기반 연습 문제 126개. 로그인, 오답 노트.", links:[["열기", A+"7Ljao9MTebGuEaXUSJzMPf"]]},
-    {id:"earth-bank", g:"study", sym:"지실", name:"기지실Ⅱ 중간 문제은행", kind:"사이트", d:"2026-10-06",
+    {id:"earth-bank", g:"study", sym:"지실", name:"기지실Ⅱ 중간 문제은행", kind:"사이트", pub:true, d:"2026-10-06",
      desc:"기지실Ⅱ 중간고사 대비 문제은행.", links:[["열기", A+"J2JYsF22t9He8Lop15C3yG"]]},
     {id:"earth-note", g:"study", sym:"지노", name:"기지실Ⅱ 학습 노트", kind:"사이트", d:"2026-09-30",
      desc:"기지실Ⅱ 내용을 정리한 학습 노트.", links:[["열기", A+"AMwC52KZL2XDgCLwHeAiwE"]]},
-    {id:"bio-check", g:"study", sym:"생개", name:"생명 개념 체크", kind:"사이트", d:"2026-10-06",
+    {id:"bio-check", g:"study", sym:"생개", name:"생명 개념 체크", kind:"사이트", pub:true, d:"2026-10-06",
      desc:"생명 개념을 하나씩 확인하는 체크 페이지.", links:[["열기", A+"PDVNQC1ENNcbq2nk7cyC3C"]]},
     {id:"bio-blank", g:"study", sym:"생빈", name:"생명 빈칸 벗기기", kind:"사이트", d:"2026-10-12",
      desc:"빈칸을 하나씩 벗기며 생명 내용을 외우는 페이지.", links:[["열기", A+"R9BYCQVkbn8nMYeJrN5cLS"]]},
-    {id:"info-check", g:"study", sym:"정개", name:"정보과학 개념 체크", kind:"사이트", d:"2026-10-11",
+    {id:"info-check", g:"study", sym:"정개", name:"정보과학 개념 체크", kind:"사이트", pub:true, d:"2026-10-11",
      desc:"정보과학 개념 확인용 체크 페이지.", links:[["열기", A+"EjYowVXDJ19TynQ3NaHEqN"]]},
-    {id:"info-q", g:"study", sym:"정질", name:"정보과학Ⅱ 질문함", kind:"사이트", d:"2026-10-06",
+    {id:"info-q", g:"study", sym:"정질", name:"정보과학Ⅱ 질문함", kind:"사이트", pub:true, d:"2026-10-06",
      desc:"정보과학Ⅱ 질문을 모아 두는 질문함.", links:[["열기", A+"6Er9s4ypcnoSQ8gQAvpe1o"]]},
-    {id:"kor-check", g:"study", sym:"국문", name:"국어 문법 개념 체크", kind:"사이트", d:"2026-10-15",
+    {id:"kor-check", g:"study", sym:"국문", name:"국어 문법 개념 체크", kind:"사이트", pub:true, d:"2026-10-15",
      desc:"국어 문법 개념 확인용 체크 페이지.", links:[["열기", A+"1a1LPsud71WgYUETNKXiNV"]]},
     {id:"math-report", g:"study", sym:"자탐", name:"자율탐구보고서 예시", kind:"문서", d:"2026-09-26",
      desc:"합성함수의 연속성을 다룬 수학 자율탐구보고서 예시.", links:[["열기", A+"CdtXLTAcQCtLE3Sy9DN4is"]]},
@@ -585,7 +599,7 @@ dialog{background:var(--surface)}
     // 학교·체육부
     {id:"slush", g:"school", sym:"슬", name:"체육대회 슬러시 부스", kind:"사이트", d:"2026-10-26",
      desc:"슬러시 무료 보급 주문 시제품. 손님 주문, 부스 대기열·검색·맛 관리, 전광판 화면.", links:[["열기", A+"RCbCSAPubyGaxFh2ewxXPg"]]},
-    {id:"roster", g:"school", sym:"명단", name:"스포츠한마당 출전 명단", kind:"사이트", d:"2026-10-20",
+    {id:"roster", g:"school", sym:"명단", name:"스포츠한마당 출전 명단", kind:"사이트", pub:true, d:"2026-10-20",
      desc:"A~D팀 농구·축구 학년별·올스타 명단 검색, 한 줄에 한 명씩 복사.", links:[["열기", A+"VFz7TaDRzUhz1yJjNqcK44"]]},
     {id:"poster", g:"school", sym:"포", name:"스포츠한마당 포스터", kind:"디자인", d:"2026-10-18",
      desc:"스포츠한마당 홍보 포스터, 두 가지 버전.", links:[["v2 열기", A+"Fo3Xzt3bErDeD5D3rMg65j"],["v1", A+"9r4xuVEwAjGGkLjLxtNmsG"]]},
@@ -593,23 +607,33 @@ dialog{background:var(--surface)}
      desc:"학년 단체 제주 수학여행 계획안.", links:[["열기", A+"UcAXLJYQ2c3tbyfTapRfh7"]]},
 
     // 연구·발표
+    {id:"hwang-xt", g:"research", sym:"xT", name:"황희찬 역전골 xT", kind:"사이트", d:"2026-11-26", pub:true,
+     desc:"2022 월드컵 포르투갈전 황희찬 역전골에서 위협(xT)이 어떻게 커졌는지 재구성한 영상 모음. xT 표 12종(분할 4 × 모델 3)을 킥오프 일레븐 렌더러로 비교.",
+     links:[["열기", PAGES+"hwang-xt/"],["코드", GH+"hwang-xt"]]},
+    {id:"slurry-calc", g:"research", sym:"슬러", name:"슬러리 응답 예측기", kind:"사이트", d:"2026-11-25",
+     desc:"액체수소 슬러리 슬로싱 연구용 계산기. 조건을 넣으면 응답 곡선과 수치를 보여 주고 CFD 결과와 비교해요.",
+     links:[["열기", A+"Cm2T7LJYHDsjbvyyuRJcrJ"]]},
+    {id:"slurry-talk", g:"research", sym:"대본", name:"슬러리 슬로싱 8분 발표 대본", kind:"문서", d:"2026-11-30",
+     desc:"액체수소 슬러리 슬로싱 연구 8분 발표 대본.", links:[["열기", A+"7wzkttUxgGdfUPGGyJrcxC"]]},
+    {id:"fixedpt-talk", g:"research", sym:"고정", name:"비감소함수의 고정점 발표 대본", kind:"문서", d:"2026-12-09",
+     desc:"1번 문제(비감소함수의 고정점) 발표 대본.", links:[["열기", A+"WEf9ZaQWGHHTLaAYqEpWNR"]]},
     {id:"rne-draft", g:"research", sym:"원고", name:"(지구-006) 연구보고서 원고", kind:"문서", d:"2026-11-11",
      desc:"HWP에 붙여 넣을 지구-006 연구보고서 원고.", links:[["열기", A+"T8xFrmierKMMzCZtopBWsN"]]},
     {id:"rne-plan", g:"research", sym:"추진", name:"(지구-006) 팀 추진계획", kind:"문서", d:"2026-11-04",
      desc:"우음도 가상 지질명소 팀 추진계획.", links:[["열기", A+"KuFAGrxPicsHxtFENTeBZh"]]},
     {id:"route", g:"research", sym:"동선", name:"학술대회 이동 동선", kind:"사이트", d:"2026-10-23",
      desc:"하차, SPU101 등록, PB 식당, MC관까지 지도 위 동선과 시간표, 포스터 발표(38-05), 공식 전체일정.", links:[["열기", A+"Dd7S56cSRcdUS6SX2yUHMM"]]},
-    {id:"uem-memo", g:"research", sym:"우메", name:"우음도 포스터 발표 메모", kind:"사이트", d:"2026-09-18",
+    {id:"uem-memo", g:"research", sym:"우메", name:"우음도 포스터 발표 메모", kind:"사이트", pub:true, d:"2026-09-18",
      desc:"우음도 포스터 발표 때 볼 메모.", links:[["열기", A+"AsHKNrD8FK7HEFyiSZxUSo"]]},
-    {id:"ksess", g:"research", sym:"학회", name:"2026 한국지구과학회 추계학술대회", kind:"사이트", d:"2026-09-17",
+    {id:"ksess", g:"research", sym:"학회", name:"2026 한국지구과학회 추계학술대회", kind:"사이트", pub:true, d:"2026-09-17",
      desc:"9월 18일(금) 학술대회 당일 안내 페이지.", links:[["열기", A+"SzcARUmxt8sMUTyNMkizN5"]]},
     {id:"uem-doc", g:"research", sym:"우자", name:"우음도 가상 노두 모델 발표 보조 자료", kind:"문서", d:"2026-09-17",
      desc:"우음도 가상 노두 모델 포스터 발표 보조 자료.", links:[["열기", A+"7u9y1xDpX7yFNiubFePAsC"]]},
     {id:"search-cost", g:"research", sym:"탐색", name:"질문값 의존 비용 탐색 비교", kind:"문서", d:"2026-09-30",
      desc:"질문값 의존 비용 탐색에서 완전 이진 탐색과 최적 탐색의 효율성 비교.", links:[["열기", A+"U2DSLuNLxw35EndRJ5PNCQ"]]},
-    {id:"xt", g:"research", sym:"xT", name:"xT 12모델 사전예측", kind:"사이트", d:"2026-09-07",
+    {id:"xt", g:"research", sym:"xT", name:"xT 12모델 사전예측", kind:"사이트", pub:true, d:"2026-09-07",
      desc:"실험 전에 봉인한 12개 모델 결과 예측. 반증 조건과 실측 대조란 포함.", links:[["열기", A+"Qr7AkFD1p7yjSRmv6tG8zk"]]},
-    {id:"progress", g:"research", sym:"진행", name:"연구 진행표", kind:"사이트", d:"2026-09-07",
+    {id:"progress", g:"research", sym:"진행", name:"연구 진행표", kind:"사이트", pub:true, d:"2026-09-07",
      desc:"팀원별 연구 진행표 다섯 개.",
      links:[["내 것", A+"BZ2zyjQoEJw7vi7gU9LgZY"],["팀원 A", A+"KnH2TYRwVrSQbAufwkPLUV"],["팀원 B", A+"CnphKF8m6nGb5qYGMUfja1"],["팀원 C", A+"MhA2oD5fZTqkzGh8qHRjdV"],["팀원 D", A+"3koMMcg3AuV97qS9MBRhy1"]]},
 
@@ -617,8 +641,8 @@ dialog{background:var(--surface)}
     {id:"cari-app", g:"make", sym:"캐리", name:"캐리커처 부스", kind:"PC 웹앱", d:"2026-11-13", pub:true,
      desc:"사진 한 장을 7단계 머신러닝 파이프라인(얼굴 찾기→정제→특징점→평균과 비교→과장→그림체)으로 캐리커처로 바꾸는 부스용 앱. zip을 풀고 start.bat을 누르면 인터넷 없이 돌아가요. 코랩 노트북은 GPU 그림 서버와 그림체 학습용.",
      links:[["zip 받기 (43MB)", PAGES+"files/caricature/caricature-booth.zip"],["코랩: 그림 서버", "https://colab.research.google.com/github/seoyulwoo1206/seoyulwoo1206.github.io/blob/main/files/caricature/caricature_server.ipynb"],["코랩: 그림체 학습", "https://colab.research.google.com/github/seoyulwoo1206/seoyulwoo1206.github.io/blob/main/files/caricature/finetune_animegan.ipynb"]]},
-    {id:"stand", g:"make", sym:"거치", name:"M자 접이 노트북 거치대 설계도", kind:"사이트", d:"2026-11-19",
-     desc:"3D 프린터로 뽑을 접이식 노트북 거치대 설계도.", links:[["열기", A+"3zHxwxh3ggX5QMqbr5a96S"]]},
+    {id:"stand", g:"make", sym:"거치", name:"M자 접이 노트북 거치대 설계도", kind:"사이트", d:"2026-11-24",
+     desc:"3D 프린터로 뽑을 접이식 노트북 거치대 설계도. 한 번에 뽑는 한 덩어리 버전도 있어요.", links:[["한 번에 뽑는 버전", A+"CwyYx3gjFGxa8FD1NAxHvt"],["첫 설계도", A+"3zHxwxh3ggX5QMqbr5a96S"]]},
     {id:"cari-slides", g:"make", sym:"설명", name:"캐리커처 부스 설명 슬라이드", kind:"슬라이드", d:"2026-11-13",
      desc:"부스에서 머신러닝 원리를 설명할 때 띄우는 슬라이드 두 벌.",
      links:[["책에서 꺼낸 머신러닝", A+"Jnvz5RxNfwsCWwVetesoU3"],["3분 설명", A+"6NcYpgUynEJtS4Qu9e2mMy"]]},
@@ -630,6 +654,10 @@ dialog{background:var(--surface)}
      desc:"자료를 모아 두는 페이지.", links:[["열기", A+"M1x59tYz9ThNbHigxpiAed"]]},
 
     // PC에서 만드는 중
+    {id:"pad-notes", g:"local", sym:"패드", name:"패드 글쓰기", kind:"PC 앱", local:true,
+     desc:"노트북 터치패드를 필기판처럼 써서 손글씨 노트를 쓰는 앱. 삼성 노트로 옮겨 쓰기도 돼요."},
+    {id:"claude-orb", g:"local", sym:"사용", name:"클로드 사용량 원형 표시", kind:"PC 도우미", local:true,
+     desc:"Claude 사용량을 화면에 원형으로 보여 주는 도우미."},
     {id:"backup", g:"local", sym:"백업", name:"PC → 폰 자동 백업", kind:"앱", local:true,
      desc:"정해 둔 PC 폴더의 새 파일을 서버에 올리고, 폰에서 목록을 보고 골라 받기."}
   ];
@@ -744,7 +772,7 @@ dialog{background:var(--surface)}
     return '<div class="panel"><ul class="rows">'+items.map(function(it){ return ciHTML(it, {desc:true, group:showGroup}); }).join("")+'</ul></div>';
   }
   function featHTML(it){
-    var btns = '<a class="btn primary" '+openAttrs(it, it.links[0][1])+'>'+esc(it.links[0][0])+'</a><button type="button" class="btn" data-detail="'+it.id+'">자세히 ›</button>';
+    var btns = '<a class="btn primary" '+openAttrs(it, it.links[0][1])+'>'+esc(it.links[0][0])+'</a><button type="button" class="btn icon" data-detail="'+it.id+'" aria-label="'+esc(it.name)+' 자세히" title="자세히">'+I_CHEV+'</button>';
     return '<article class="card feat linked" data-id="'+it.id+'" style="--g:'+color(it)+'">'+
       '<div class="card-top"><span class="ico lg">'+esc(it.sym)+'</span><span class="acts">'+starBtn(it)+'</span></div>'+
       '<span class="name">'+esc(it.name)+'</span><p class="desc">'+esc(it.desc)+'</p><div class="btns">'+btns+'</div></article>';
@@ -753,7 +781,7 @@ dialog{background:var(--surface)}
   // ---------- renders ----------
   function renderCounts(){
     var pub = ITEMS.filter(function(it){ return it.pub; }).length;
-    $("counts").textContent = "모두 "+ITEMS.length+"개 · 누구나 열 수 있는 것 "+pub+"개 · 2026.11.27 기준";
+    $("counts").textContent = "모두 "+ITEMS.length+"개 · 누구나 열 수 있는 것 "+pub+"개 · 2026.12.17 기준";
   }
   function renderFeatured(){
     var f = ITEMS.filter(function(it){ return it.feat; }).sort(byRecent);
