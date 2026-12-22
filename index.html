@@ -355,6 +355,22 @@ h1{background:linear-gradient(120deg,var(--ink) 30%,color-mix(in srgb,var(--acce
 .btn.sm{height:30px;padding:0 12px;font-size:.8rem;font-weight:500;color:var(--muted);background:var(--glass);border:1px solid var(--line)}
 .btn.sm:hover{color:var(--ink)}
 .btn.icon[aria-pressed="true"]{color:var(--star)}
+.dlbox{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line))}
+.dl-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.dl-top div{display:flex;flex-direction:column;line-height:1.35}
+.dl-top b{font-size:.9rem}
+.dl-top small{font-size:.76rem;color:var(--faint)}
+.det .dlbox .btn.primary{height:38px;padding:0 16px;font-size:.88rem}
+.dl-link{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.78rem}
+.dl-link{flex-wrap:wrap}
+.dl-link span{flex:none;width:100%;color:var(--faint)}
+.acc .qr{flex-direction:column;align-items:flex-start}
+.dl-link code{flex:1;min-width:0;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:.74rem;color:var(--ink)}
+.steps{margin:0;padding-left:20px;font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.notes summary{cursor:pointer;font-size:.84rem;font-weight:600}
+.notes div{margin-top:8px;font-size:.82rem;color:var(--muted);line-height:1.6}
+.notes ul{margin:4px 0;padding-left:18px}
+.mini.dlbtn{color:var(--accent);opacity:1!important}
 .fb{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--soft) 70%,transparent);border:1px solid var(--line)}
 .fb-title{margin:0;font-size:.84rem;font-weight:700}
 .fb-kinds{display:flex;flex-wrap:wrap;gap:6px}
@@ -461,7 +477,7 @@ dialog{background:var(--surface)}
     </div>
     <div class="d-sec">
       <p class="d-label">정보</p>
-      <p class="d-info">목록 기준일 2026.12.17 · 깃허브 <a href="https://github.com/seoyulwoo1206" target="_blank" rel="noopener">seoyulwoo1206</a></p>
+      <p class="d-info">목록 기준일 2026.12.22 · 깃허브 <a href="https://github.com/seoyulwoo1206" target="_blank" rel="noopener">seoyulwoo1206</a></p>
       <p class="d-info"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 닫기</p>
     </div>
   </div>
@@ -525,11 +541,11 @@ dialog{background:var(--surface)}
 
   var ITEMS = [
     // 게임
-    {id:"hoop", g:"game", sym:"농구", name:"후프 듀얼", kind:"웹게임", d:"2026-12-17", pub:true, feat:true,
+    {id:"hoop", g:"game", sym:"농구", name:"후프 듀얼", kind:"웹게임", d:"2026-12-21", pub:true, feat:true,
      desc:"1대1 농구 게임. 커리어(도장깨기 지도·랭크 리그·상점), 빠른 경기, 친구와 온라인 대전, 2인 한 키보드, 시범 영상이 나오는 기술 배우기 레슨 9개.",
      links:[["열기", PAGES+"hoop-duel/"],["코드", GH+"hoop-duel"]]},
-    {id:"firefly", g:"game", sym:"반딧", name:"반딧불 시", kind:"3D 웹게임", d:"2026-12-10", pub:true,
-     desc:"섬 도시에서 일하고 운동하고 공부하며 자라는 3D 생활 RPG. 주민 24명, 던전, 새 섬 3곳, 숨은 보물 30개. Claude가 주민 대사와 부탁을 만들어 줘요. 지금은 시험 기간이라 잠시 운영 중단 중.",
+    {id:"firefly", g:"game", sym:"반딧", name:"반딧불 시", kind:"3D 웹게임", d:"2026-12-19", pub:true,
+     desc:"섬 도시에서 일하고 운동하고 공부하며 자라는 3D 생활 RPG. 주민 24명, 던전, 새 섬 3곳, 숨은 보물 30개. Claude가 주민 대사와 부탁을 만들어 줘요.",
      links:[["열기", PAGES+"firefly-village/"],["코드", GH+"firefly-village"]]},
     {id:"night-stories", g:"game", sym:"밤", name:"밤의 이야기들", kind:"인터랙티브 이야기", d:"2026-12-09",
      desc:"비 내리는 밤 고양이 이야기를 직접 고르며 보는 짧은 영상형 이야기 4편과, 그림책처럼 넘기며 결말을 모으는 「비 오는 밤, 호두」.",
@@ -545,12 +561,14 @@ dialog{background:var(--surface)}
      links:[["열기", PAGES+"kickoff-eleven/"],["코드", GH+"kickoff-eleven"],["첫 버전(claude.ai)", A+"QMyJGfrGjV8fHSCxFAar3U"]]},
 
     // 앱
-    {id:"ai-biseo", g:"apps", sym:"비서", name:"AI 비서", kind:"앱", d:"2026-12-16", pub:true, feat:true,
-     desc:"화면 구석에 떠 있는 3D 캐릭터 비서(v0.4.1). 체크메이트 일정 알림, 집중 타이머, 날씨, 물어보기. 안드로이드는 APK, 아이폰·태블릿은 웹, 윈도우·맥은 코드를 받아 npm start.",
-     links:[["웹에서 열기", "https://ai-biseo-mocha.vercel.app"],["안드로이드 APK", GH+"ai-biseo/releases/latest"],["PC 버전(코드)", GH+"ai-biseo"]]},
-    {id:"folderjump", g:"apps", sym:"폴더", name:"FolderJump", kind:"윈도우 앱", d:"2026-12-17", pub:true, feat:true,
+    {id:"ai-biseo", g:"apps", sym:"비서", name:"AI 비서", kind:"앱", d:"2026-12-20", pub:true, feat:true,
+     dl:{repo:"ai-biseo", ext:".apk", url:GH+"ai-biseo/releases/download/v0.4.1/ai-biseo-v0.4.1.apk", ver:"v0.4.1"},
+     desc:"화면 구석에 떠 있는 3D 캐릭터 비서. 체크메이트 일정 알림, 집중 타이머, 날씨, 물어보기. 안드로이드는 APK, 아이폰·태블릿은 웹, 윈도우·맥은 코드를 받아 npm start.",
+     links:[["웹에서 열기", "https://ai-biseo-mocha.vercel.app"],["APK 받기", "", "dl"],["PC 버전(코드)", GH+"ai-biseo"]]},
+    {id:"folderjump", g:"apps", sym:"폴더", name:"FolderJump", kind:"윈도우 앱", d:"2026-12-20", pub:true, feat:true,
+     dl:{repo:"folderjump-releases", ext:".exe", url:GH+"folderjump-releases/releases/download/v0.1.26/FolderJump-Setup-0.1.26.exe", ver:"v0.1.26"},
      desc:"겹겹이 들어간 폴더를 키보드로 빠르게 오가는 윈도우 파일 탐색기. 설치 파일로 깔면 새 버전이 나올 때 알아서 업데이트해요.",
-     links:[["설치 파일 받기", GH+"folderjump-releases/releases/latest"],["디자인 시안", A+"G2VMBbA5LGHFJEabhH4LqM"]]},
+     links:[["설치 파일 받기", "", "dl"],["디자인 시안", A+"G2VMBbA5LGHFJEabhH4LqM"]]},
     {id:"checkmate", g:"apps", sym:"체크", name:"체크메이트", kind:"웹앱", d:"", pub:true, feat:true,
      desc:"오늘 할 일을 친구랑 같이 체크하는 할 일·일정 앱. 회원가입하고 바로 쓰고, AI 비서가 체크메이트 일정을 알려 줘요.",
      links:[["열기", "https://checkmate-friends.vercel.app/"]]},
@@ -558,11 +576,17 @@ dialog{background:var(--surface)}
      desc:"한국수어 단어 541개와 지문자 40개를 3D 아바타 동작으로 보여 주는 사전. 매일 학습, 복습, 문장을 수어로 풀어 보기, 구글 로그인으로 기록 이어가기.",
      links:[["열기", PAGES+"sign-dictionary/"],["코드", GH+"sign-dictionary"]]},
     {id:"alarm", g:"apps", sym:"알람", name:"스마트 알람", kind:"안드로이드", d:"2026-12-01", pub:true, feat:true,
-     desc:"수면 리듬을 보고 얕은 잠일 때 깨워 주는 알람. 기본 알람 소리를 폰 알람음·잔잔한 음악·내 음악 파일·Spotify 중에서 고를 수 있고, 덮어 설치해도 알람과 수면 기록이 남아요.",
-     links:[["APK 받기", GH+"SmartAlarm-releases/releases/latest/download/SmartAlarm.apk"],["릴리스 노트", GH+"SmartAlarm-releases/releases/latest"]]},
+     dl:{repo:"SmartAlarm-releases", ext:".apk", url:GH+"SmartAlarm-releases/releases/download/2026-12-01-2/app-release.apk", ver:"2026-12-01-2"},
+     desc:"수면 리듬을 보고 얕은 잠일 때 깨워 주는 알람. 밤중에 깼다가 다시 잠든 것까지 기록해 주고, 기본 알람 소리는 폰 알람음·잔잔한 음악·내 음악 파일·Spotify 중에서 골라요. 덮어 설치해도 기록이 남아요.",
+     links:[["APK 받기", "", "dl"],["코드", GH+"SmartAlarm"]]},
     {id:"meal-app", g:"apps", sym:"급식", name:"급식 알리미", kind:"안드로이드", d:"2026-11-16", pub:true, feat:true,
+     dl:{repo:"geupsik-alimi", ext:".apk", url:GH+"geupsik-alimi/releases/download/v0.2.4/geupsik-alimi-v0.2.4.apk", ver:"v0.2.4"},
      desc:"학교를 등록하면 오늘 급식을 보여 주고 매일 정한 시간에 알림. 알레르기 19종을 등록하면 해당 메뉴를 빨갛게 표시.",
-     links:[["APK 받기", GH+"geupsik-alimi/releases/latest"],["코드", GH+"geupsik-alimi"]]},
+     links:[["APK 받기", "", "dl"],["코드", GH+"geupsik-alimi"]]},
+    {id:"saljjak", g:"apps", sym:"살짝", name:"살짝보기", kind:"안드로이드", d:"2026-12-21", pub:true, feat:true,
+     dl:{repo:"saljjak", ext:".apk", url:GH+"saljjak/releases/download/v1.0.1/saljjak-1.0.1-release.apk", ver:"v1.0.1"},
+     desc:"메신저 알림을 폰 안에 암호화해서 모아 두고, 원래 앱을 열지 않고(읽음 표시 없이) 확인하는 보관함. 인터넷 권한·광고·로그인 없이 기기 안에서만 동작하고 PIN·지문 잠금, 검색, 백업을 지원해요.",
+     links:[["APK 받기", "", "dl"],["코드", GH+"saljjak"]]},
 
     // 공부
     {id:"voca", g:"study", sym:"보카", name:"VOCA 600 연습장", kind:"사이트", d:"2026-12-02", pub:true,
@@ -719,7 +743,12 @@ dialog{background:var(--surface)}
     return '<button type="button" class="mini" data-fav="'+it.id+'" aria-pressed="'+f+'" aria-label="'+esc(it.name)+(f?" 즐겨찾기에서 빼기":" 즐겨찾기에 넣기")+'">'+(f ? I_STAR_ON : I_STAR)+'</button>';
   }
   function moreBtn(it){ return '<button type="button" class="mini" data-detail="'+it.id+'" aria-label="'+esc(it.name)+' 자세히 보기">'+I_MORE+'</button>'; }
-  function openAttrs(it, url){ return 'href="'+esc(url)+'" target="_blank" rel="noopener" data-open="'+it.id+'"'; }
+  var ON_PAGES = /github\.io$/.test(location.hostname);
+  function isDl(it, url){ return !!(it.dl && url && url === it.dl.url); }
+  function openAttrs(it, url){
+    if (isDl(it, url)) return 'href="'+esc(url)+'" data-dl="'+it.id+'" data-open="'+it.id+'"'+(ON_PAGES ? '' : ' target="_blank" rel="noopener"');
+    return 'href="'+esc(url)+'" target="_blank" rel="noopener" data-open="'+it.id+'"';
+  }
   function metaParts(it, showGroup){
     var p = [];
     if (showGroup) p.push(esc(groupById[it.g].name));
@@ -733,6 +762,66 @@ dialog{background:var(--surface)}
 
   // ---------- pieces ----------
   var accOpen = {}, accSeq = 0;
+  // ---------- 최신 설치 파일 (깃허브 릴리스) ----------
+  ITEMS.forEach(function(it){ if (it.dl) it.links.forEach(function(l){ if (l[2] === "dl") l[1] = it.dl.url; }); });
+  function applyRel(data){
+    ITEMS.forEach(function(it){
+      var r = it.dl && data[it.dl.repo]; if (!r || !r.url) return;
+      it.links.forEach(function(l){ if (l[2] === "dl") l[1] = r.url; });
+      it.dl.url = r.url; it.dl.ver = r.tag; it.dl.size = r.size; it.dl.date = r.date; it.dl.notes = r.body; it.dl.file = r.file;
+    });
+  }
+  function loadRel(){
+    var cached = LS.get("rel", null);
+    if (cached && cached.data) applyRel(cached.data);
+    if (cached && Date.now() - cached.t < 3600e3) return;
+    var repos = [];
+    ITEMS.forEach(function(it){ if (it.dl && repos.indexOf(it.dl.repo) < 0) repos.push(it.dl.repo); });
+    var data = {};
+    Promise.all(repos.map(function(repo){
+      return fetch("https://api.github.com/repos/seoyulwoo1206/"+repo+"/releases/latest").then(function(x){ return x.ok ? x.json() : null; }).then(function(j){
+        if (!j) return;
+        var it = ITEMS.filter(function(i){ return i.dl && i.dl.repo === repo; })[0];
+        var a = (j.assets || []).filter(function(a){ return a.name.toLowerCase().slice(-it.dl.ext.length) === it.dl.ext; })[0];
+        if (a) data[repo] = {url:a.browser_download_url, file:a.name, size:a.size, tag:j.tag_name, date:j.published_at, body:(j.body || "").slice(0, 3000)};
+      }).catch(function(){});
+    })).then(function(){
+      if (!Object.keys(data).length) return;
+      LS.set("rel", {t:Date.now(), data:data}); applyRel(data); renderAll();
+    });
+  }
+  function notesHTML(md){
+    var out = [], inList = false;
+    md.split(/\r?\n/).forEach(function(line){
+      var t = esc(line.trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      if (/^[-*] /.test(line.trim())) { if (!inList) { out.push("<ul>"); inList = true; } out.push("<li>"+t.slice(2)+"</li>"); return; }
+      if (inList) { out.push("</ul>"); inList = false; }
+      if (!t) return;
+      if (/^#+ /.test(line.trim())) out.push("<p><b>"+t.replace(/^#+ /, "")+"</b></p>"); else out.push("<p>"+t+"</p>");
+    });
+    if (inList) out.push("</ul>");
+    return out.join("");
+  }
+  function dlBoxHTML(it){
+    var d = it.dl, apk = d.ext === ".apk";
+    var info = [d.ver, d.date ? niceDate(d.date.slice(0,10)) : "", d.size ? (d.size/1048576).toFixed(1)+"MB" : ""].filter(Boolean).join(" · ");
+    var steps = apk
+      ? "<li>‘바로 받기’를 누르면 APK가 받아져요</li><li>다운로드 알림이나 내 파일 → 다운로드에서 열기</li><li>‘출처를 알 수 없는 앱’을 이번만 허용하고 설치 (덮어 설치해도 기록은 남아요)</li>"
+      : "<li>‘바로 받기’를 누르면 설치 파일(.exe)이 받아져요</li><li>받은 파일을 실행해서 설치 (Windows가 막으면 ‘추가 정보 → 실행’)</li><li>설치한 뒤에는 새 버전이 나오면 앱이 알아서 업데이트해요</li>";
+    return '<div class="dlbox"><div class="dl-top"><div><b>설치 파일 '+(apk ? "(안드로이드)" : "(윈도우)")+'</b><small>'+esc(info)+'</small></div>'+
+      '<a class="btn primary" '+openAttrs(it, d.url)+'>⬇ '+(apk ? "APK" : "설치 파일")+' 바로 받기</a></div>'+
+      '<div class="dl-link"><span>바로 받기 링크</span><code>'+esc(d.url.replace(/^https:\/\//, ""))+'</code><button type="button" class="btn sm" data-copy="'+esc(d.url)+'">복사</button></div>'+
+      (apk ? '<div class="qr"><div class="qr-box" data-qr="'+esc(d.url)+'"></div><p>폰 카메라로 찍으면 APK가 바로 받아져요. 이 링크를 친구한테 보내도 돼요.</p></div>' : "")+
+      '<ol class="steps">'+steps+'</ol>'+
+      (d.notes ? '<details class="notes"><summary>이번 버전에서 바뀐 것</summary><div>'+notesHTML(d.notes)+'</div></details>' : "")+
+      '<a class="btn sm" style="align-self:flex-start" href="'+esc(GH+d.repo+"/releases/latest")+'" target="_blank" rel="noopener">깃허브 릴리스 페이지 ↗</a></div>';
+  }
+  function fillQRs(root){
+    if (typeof window.qrcode !== "function") { root.querySelectorAll(".qr-box[data-qr]").forEach(function(b){ b.closest(".qr").remove(); }); return; }
+    root.querySelectorAll(".qr-box[data-qr]").forEach(function(b){
+      try { var c = window.qrcode(0, "M"); c.addData(b.dataset.qr); c.make(); b.innerHTML = c.createSvgTag({cellSize:4, margin:0, scalable:true}); } catch(e){ b.closest(".qr").remove(); }
+    });
+  }
   var I_CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var REPO_ISSUES = "https://github.com/seoyulwoo1206/seoyulwoo1206.github.io/issues/new";
   var FB_KINDS = [["like","좋아요"],["idea","바라는 점"],["bug","버그 신고"]];
@@ -740,16 +829,17 @@ dialog{background:var(--surface)}
   function detailHTML(it){
     var facts = '<dl class="facts"><div><dt>분류</dt><dd>'+esc(groupById[it.g].name)+'</dd></div><div><dt>종류</dt><dd>'+esc(it.kind)+'</dd></div>'+
       (it.d ? '<div><dt>업데이트</dt><dd>'+niceDate(it.d)+'</dd></div>' : "")+'<div><dt>열람</dt><dd>'+availability(it)+'</dd></div></dl>';
-    var links = it.local ? "" : '<div class="det-links">'+it.links.map(function(l, i){
-        return '<a class="btn'+(i===0?" primary":"")+'" '+openAttrs(it, l[1])+'>'+esc(l[0])+' ↗</a>';
-      }).join("")+'<button type="button" class="btn" data-copy="'+esc(it.links[0][1])+'">링크 복사</button>'+
-      '<button type="button" class="btn" data-detail="'+it.id+'">QR</button>'+
+    var others = it.local ? [] : it.links.filter(function(l){ return l[2] !== "dl"; });
+    var links = it.local ? "" : '<div class="det-links">'+others.map(function(l, i){
+        return '<a class="btn'+(i===0 && !it.dl ? " primary" : "")+'" '+openAttrs(it, l[1])+'>'+esc(l[0])+' ↗</a>';
+      }).join("")+(others.length ? '<button type="button" class="btn" data-copy="'+esc(others[0][1])+'">링크 복사</button>' : "")+
+      (it.dl ? "" : '<button type="button" class="btn" data-detail="'+it.id+'">QR</button>')+
       '<button type="button" class="btn icon" data-fav="'+it.id+'" aria-pressed="'+isFav(it)+'" aria-label="'+(isFav(it)?"즐겨찾기에서 빼기":"즐겨찾기에 넣기")+'">'+(isFav(it)?I_STAR_ON:I_STAR)+'</button></div>';
     var kinds = FB_KINDS.map(function(k, i){ return '<button type="button" data-fbkind="'+k[0]+'" aria-pressed="'+(i===0)+'">'+k[1]+'</button>'; }).join("");
     var fb = '<form class="fb" data-fb="'+it.id+'" data-kind="like"><p class="fb-title">피드백 보내기</p><div class="fb-kinds" role="group" aria-label="피드백 종류">'+kinds+'</div>'+
       '<label class="sr" for="fb-'+it.id+'-'+(++accSeq)+'">피드백 내용</label><textarea id="fb-'+it.id+'-'+accSeq+'" placeholder="써 보고 느낀 점, 바라는 기능, 버그를 적어 주세요"></textarea>'+
       '<div class="fb-foot"><small>깃허브 이슈로 서율에게 전달돼요</small><a class="btn primary fb-send" target="_blank" rel="noopener" href="'+fbURL(it, "like", "")+'">보내기</a></div></form>';
-    return '<div class="det"><p class="desc">'+esc(it.desc)+'</p>'+facts+links+fb+'</div>';
+    return '<div class="det"><p class="desc">'+esc(it.desc)+'</p>'+facts+(it.dl ? dlBoxHTML(it) : "")+links+fb+'</div>';
   }
   function fbURL(it, kind, msg){
     var label = (FB_KINDS.filter(function(k){ return k[0] === kind; })[0] || FB_KINDS[0])[1];
@@ -762,17 +852,22 @@ dialog{background:var(--surface)}
     var cm = '<span class="cm">'+(opt.group ? '<i class="dot"></i>'+esc(groupById[it.g].name)+'<span class="sep">·</span>' : "")+
       esc(it.kind)+((it.local || it.d) ? '<span class="sep">·</span>'+(it.local ? "PC 작업" : niceDate(it.d)) : "")+(it.pub ? '<span class="badge">공개</span>' : "")+'</span>';
     var inner = '<span class="ico">'+esc(it.sym)+'</span><span class="ct"><span class="name">'+esc(it.name)+'</span>'+cm+(opt.desc ? '<span class="desc">'+esc(it.desc)+'</span>' : "")+'</span>';
-    var main = it.local ? '<button type="button" class="main" data-acc="'+it.id+'" style="border:0;background:none;padding:0;text-align:left;cursor:pointer">'+inner+'</button>' : '<a class="main" '+openAttrs(it, it.links[0][1])+'>'+inner+'</a>';
+    var toAcc = it.local || (it.links[0][2] === "dl");
+    var main = toAcc ? '<button type="button" class="main" data-acc="'+it.id+'" style="border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit">'+inner+'</button>' : '<a class="main" '+openAttrs(it, it.links[0][1])+'>'+inner+'</a>';
+    var dlb = it.dl ? '<a class="mini dlbtn" '+openAttrs(it, it.dl.url)+' aria-label="'+esc(it.name)+' 설치 파일 바로 받기" title="바로 받기"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : "";
     var open = !!accOpen[it.id], aid = "acc-"+it.id+"-"+(++accSeq);
     return '<li class="ci'+(it.local?" local":"")+(opt.desc?" big":"")+(open?" open":"")+'" data-id="'+it.id+'" style="--g:'+color(it)+'">'+
-      '<div class="ci-row">'+main+'<button type="button" class="chev" data-acc="'+it.id+'" aria-expanded="'+open+'" aria-controls="'+aid+'" aria-label="'+esc(it.name)+' 세부 정보와 피드백">'+I_CHEV+'</button></div>'+
+      '<div class="ci-row">'+main+dlb+'<button type="button" class="chev" data-acc="'+it.id+'" aria-expanded="'+open+'" aria-controls="'+aid+'" aria-label="'+esc(it.name)+' 세부 정보와 피드백">'+I_CHEV+'</button></div>'+
       '<div class="acc" id="'+aid+'"'+(open?"":" hidden")+'>'+(open ? detailHTML(it) : "")+'</div></li>';
   }
   function listHTML(items, showGroup){
     return '<div class="panel"><ul class="rows">'+items.map(function(it){ return ciHTML(it, {desc:true, group:showGroup}); }).join("")+'</ul></div>';
   }
   function featHTML(it){
-    var btns = '<a class="btn primary" '+openAttrs(it, it.links[0][1])+'>'+esc(it.links[0][0])+'</a><button type="button" class="btn icon" data-detail="'+it.id+'" aria-label="'+esc(it.name)+' 자세히" title="자세히">'+I_CHEV+'</button>';
+    var first = it.links[0];
+    var btns = '<a class="btn primary" '+openAttrs(it, first[1])+'>'+(first[2] === "dl" ? "⬇ " : "")+esc(first[0])+'</a>'+
+      (it.dl && first[2] !== "dl" ? '<a class="btn" '+openAttrs(it, it.dl.url)+'>⬇ APK</a>' : "")+
+      '<button type="button" class="btn" data-detail="'+it.id+'">설명</button>';
     return '<article class="card feat linked" data-id="'+it.id+'" style="--g:'+color(it)+'">'+
       '<div class="card-top"><span class="ico lg">'+esc(it.sym)+'</span><span class="acts">'+starBtn(it)+'</span></div>'+
       '<span class="name">'+esc(it.name)+'</span><p class="desc">'+esc(it.desc)+'</p><div class="btns">'+btns+'</div></article>';
@@ -781,7 +876,7 @@ dialog{background:var(--surface)}
   // ---------- renders ----------
   function renderCounts(){
     var pub = ITEMS.filter(function(it){ return it.pub; }).length;
-    $("counts").textContent = "모두 "+ITEMS.length+"개 · 누구나 열 수 있는 것 "+pub+"개 · 2026.12.17 기준";
+    $("counts").textContent = "모두 "+ITEMS.length+"개 · 누구나 열 수 있는 것 "+pub+"개 · 2026.12.22 기준";
   }
   function renderFeatured(){
     var f = ITEMS.filter(function(it){ return it.feat; }).sort(byRecent);
@@ -859,7 +954,7 @@ dialog{background:var(--surface)}
       html += '<section class="panel'+(g.id==="local"?" local":"")+'" style="--g:'+g.color+'"><h3><i class="dot"></i>'+esc(g.name)+' <span>'+items.length+'</span><a href="#'+g.id+'">자세히 ›</a></h3>'+
         '<ul class="rows">'+items.map(function(it){ return ciHTML(it); }).join("")+'</ul></section>';
     });
-    board.innerHTML = html + '</div>';
+    board.innerHTML = html + '</div>'; fillQRs(board);
   }
   function renderTimeline(){
     var months = {};
@@ -887,6 +982,7 @@ dialog{background:var(--surface)}
     $("page").classList.toggle("local", g.id === "local");
     $("page-head").innerHTML = '<p class="crumb"><a href="#home">홈</a> › 분류</p><h2 id="page-title"><i class="dot"></i>'+esc(g.name)+' <span>'+items.length+'개</span></h2>'+
       '<p class="blurb">'+esc(g.blurb)+(hidden ? " 거르기 때문에 "+hidden+"개는 안 보여요." : "")+'</p>';
+    setTimeout(function(){ fillQRs($("page-board")); }, 0);
     $("page-board").innerHTML = items.length ? listHTML(items, false) : '<p class="empty">지금 거르기 조건 때문에 보이는 게 없어요. 위의 체크를 바꿔 보세요.</p>';
     var i = GROUPS.indexOf(g), prev = GROUPS[i-1], next = GROUPS[i+1];
     function pg(x, cls, label){
@@ -902,6 +998,7 @@ dialog{background:var(--surface)}
     $("page").classList.toggle("off", searching || home);
     document.title = (!searching && !home && groupById[state.page]) ? groupById[state.page].name+" · 서율의 앱 서랍" : "서율의 앱 서랍";
   }
+  function fillAllQRs(){ ["board","page-board"].forEach(function(id){ var el = $(id); if (el) fillQRs(el); }); }
   function renderAll(){ renderCounts(); renderFeatured(); renderFavs(); renderRecent(); renderControls(); renderBoard(); renderPage(); applyVisibility(); }
 
   var HOME_ANCHORS = {featured:1, favs:1, recent:1, all:1};
@@ -961,18 +1058,15 @@ dialog{background:var(--surface)}
       '<ul class="dlinks">'+it.links.map(function(l){
         return '<li><div><a '+openAttrs(it, l[1])+'>'+esc(l[0])+'</a><small>'+esc(host(l[1]))+'</small></div><button type="button" class="btn" data-copy="'+esc(l[1])+'">복사</button></li>';
       }).join("")+'</ul>';
-    var canQR = !it.local && typeof window.qrcode === "function";
-    var qr = canQR ? '<div class="qr"><div class="qr-box" id="qr-box"></div><p>폰 카메라로 찍으면 <b>'+esc(it.links[0][0])+'</b> 링크가 열려요.'+(it.pub ? "" : " claude.ai에 있는 거라 서율 계정으로 로그인해야 보여요.")+'</p></div>' : "";
+    var canQR = !it.local && !it.dl && typeof window.qrcode === "function";
+    var qr = canQR ? '<div class="qr"><div class="qr-box" data-qr="'+esc(it.links[0][1])+'"></div><p>폰 카메라로 찍으면 <b>'+esc(it.links[0][0])+'</b> 링크가 열려요.'+(it.pub ? "" : " claude.ai에 있는 거라 서율 계정으로 로그인해야 보여요.")+'</p></div>' : "";
     dlgBody.innerHTML = '<div class="dlg">'+
       (pick ? '<p class="dlg-pick">오늘은 이거 어때요?</p>' : "")+
       '<div class="dlg-head"><span class="ico lg">'+esc(it.sym)+'</span><div><p class="meta-line"><i class="dot"></i>'+metaParts(it, true)+(it.pub ? '<span class="badge">공개</span>' : "")+'</p><h3 id="dlg-title">'+esc(it.name)+'</h3></div>'+
       '<button type="button" class="icon-btn" data-close aria-label="닫기">'+I_X+'</button></div>'+
       detailHTML(it).replace('<div class="det">', '<div class="det">'+qr)+
       (pick ? '<div class="dlg-foot"><span></span><button type="button" class="btn" data-pick>다른 거 고르기</button></div>' : "")+'</div>';
-    if (canQR) {
-      try { var code = window.qrcode(0, "M"); code.addData(it.links[0][1]); code.make(); $("qr-box").innerHTML = code.createSvgTag({cellSize: 4, margin: 0, scalable: true}); }
-      catch(e){ var q = dlgBody.querySelector(".qr"); if (q) q.remove(); }
-    }
+    fillQRs(dlgBody);
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
   }
   function closeDetail(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
@@ -1028,7 +1122,7 @@ dialog{background:var(--surface)}
       var nowOpen = acc.hidden;
       accOpen[aidItem] = nowOpen; li.classList.toggle("open", nowOpen);
       li.querySelector(".chev").setAttribute("aria-expanded", nowOpen);
-      acc.innerHTML = nowOpen ? detailHTML(byId[aidItem]) : ""; acc.hidden = !nowOpen;
+      acc.innerHTML = nowOpen ? detailHTML(byId[aidItem]) : ""; acc.hidden = !nowOpen; if (nowOpen) fillQRs(acc);
       return;
     }
     if ((b = t.closest("[data-fbkind]"))) {
@@ -1094,6 +1188,7 @@ dialog{background:var(--surface)}
   });
 
   applyTheme();
+  loadRel();
   renderAll();
   route();
   setInterval(renderRecent, 60000);
