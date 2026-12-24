@@ -522,7 +522,7 @@ textarea{width:100%;min-height:76px;padding:11px 13px;border:0;border-radius:12p
       var i = KNOWN[r.name];
       if (!i) { if (/-releases?$/.test(r.name)) return; i = autoItem(r); ITEMS.push(i); }
       else if (!i.d || toDate(r.pushed_at) > toDate(i.d) || i.d.length === 10) { if (!i._p || toDate(r.pushed_at) > toDate(i._p)) { i._p = r.pushed_at; i.d = r.pushed_at; } }
-      if (!/-releases?$/.test(r.name)) born[i.id] = r.created_at;
+      if (!born[i.id] || r.created_at < born[i.id]) born[i.id] = r.created_at;
     });
     ITEMS.forEach(function(i){
       i.isNew = born[i.id] && Date.now() - new Date(born[i.id]) < 7*864e5;
